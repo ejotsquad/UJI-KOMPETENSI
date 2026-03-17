@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Ujian Online - Satpol PP Pemula</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .hidden { display: none; }
+        .option-card:hover { border-color: #2563eb; background-color: #eff6ff; }
+        .option-selected { border-color: #2563eb; background-color: #dbeafe; font-weight: 600; }
+        .login-gradient { background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%); }
+        ody { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .hero-pattern {
+            background-color: #0f172a;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="hero-pattern min-h-screen">
+
+    <!-- Screen 1: Login Page -->
+    <div id="screen-login" class="min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-md w-full">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+                <div class="login-gradient p-8 text-center text-white">
+                    <div class="w-20 h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h1 class="text-xl font-bold uppercase tracking-widest">Login Ujian Online</h1>
+                    <p class="text-blue-100 text-sm mt-1">Uji Kompetensi Jafung Satpol PP Pemula</p>
+                </div>
+                
+                <form id="login-form" class="p-8 space-y-6">
+                    <div id="login-error" class="hidden bg-red-50 border-l-4 border-red-500 p-4 mb-4">
+                        <p class="text-sm text-red-700">Silakan lengkapi semua data untuk melanjutkan.</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">NIP / Nomor Registrasi</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                            </span>
+                            <input type="text" id="user-nip" required class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition" placeholder="Masukkan NIP Anda">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Nama Lengkap</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                                <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </span>
+                            <input type="text" id="user-name" required class="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl leading-5 bg-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition" placeholder="Nama sesuai SK">
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition duration-150 ease-in-out">
+                            MASUK KE RUANG UJIAN
+                        </button>
+                    </div>
+                    
+                    <div class="text-center text-xs text-gray-400">
+                        &copy; 2024 Panitia Seleksi Jafung Satpol PP
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Layout Utama (Navbar - Muncul setelah Login) -->
+    <div id="main-layout" class="hidden">
+        <nav class="bg-blue-900 text-white p-4 shadow-lg sticky top-0 z-50">
+            <div class="container mx-auto flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white p-1 rounded-full">
+                        <svg class="w-6 h-6 text-blue-900" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-sm md:text-md uppercase tracking-wider">CBT SATPOL PP</h1>
+                        <p class="text-[10px] text-blue-200" id="nav-user-info">Memuat...</p>
+                    </div>
+                </div>
+                <div id="timer-display" class="hidden font-mono bg-red-600 px-3 py-1 rounded text-lg font-bold">
+                    10:00
+                </div>
+            </div>
+        </nav>
+
+        <main class="container mx-auto px-4 py-8 max-w-4xl">
+            <!-- Screen 2: Instruksi -->
+            <div id="screen-instruction" class="bg-white p-8 rounded-xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold mb-4 text-blue-900 border-b pb-2">Instruksi Pengerjaan</h2>
+                <div class="space-y-4 text-gray-700 mb-8">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">1</div>
+                        <p>Ujian ini terdiri dari 10 butir soal pilihan ganda.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">2</div>
+                        <p>Waktu pengerjaan dialokasikan selama 10 menit sejak tombol mulai ditekan.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">3</div>
+                        <p>Jawaban akan tersimpan secara otomatis saat Anda menavigasi antar soal.</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-6 h-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center font-bold text-sm">4</div>
+                        <p>Hasil nilai akan langsung ditampilkan setelah sesi berakhir.</p>
+                    </div>
+                </div>
+                <button id="btn-start-quiz" class="w-full bg-green-600 text-white font-bold py-4 rounded-xl hover:bg-green-700 transition shadow-lg shadow-green-100">SAYA MENGERTI, MULAI UJIAN SEKARANG</button>
+            </div>
+
+            <!-- Screen 3: Quiz Area -->
+            <div id="screen-quiz" class="hidden flex flex-col md:flex-row gap-6">
+                <div class="flex-1 bg-white p-6 rounded-xl shadow-md border border-gray-200">
+                    <div class="flex justify-between items-center mb-6 border-b pb-2">
+                        <span class="text-sm font-bold text-blue-700" id="question-label">Soal No 1</span>
+                        <span class="text-xs bg-gray-100 px-3 py-1 rounded-full text-gray-600 font-semibold" id="question-category">Kategori</span>
+                    </div>
+                    
+                    <p class="text-lg font-medium text-gray-800 mb-8 leading-relaxed" id="question-text">Memuat pertanyaan...</p>
+                    
+                    <div id="options-container" class="space-y-3"></div>
+
+                    <div class="mt-10 flex justify-between gap-4">
+                        <button id="btn-prev" class="flex-1 py-3 px-6 border border-gray-300 rounded-xl hover:bg-gray-50 disabled:opacity-30 font-semibold transition">Sebelumnya</button>
+                        <button id="btn-next" class="flex-1 py-3 px-6 bg-blue-700 text-white rounded-xl hover:bg-blue-800 disabled:opacity-30 font-semibold transition">Selanjutnya</button>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-64 space-y-4">
+                    <div class="bg-white p-4 rounded-xl shadow-md border border-gray-200">
+                        <h3 class="font-bold text-xs uppercase tracking-widest text-gray-400 mb-4 text-center">Navigasi</h3>
+                        <div id="nav-grid" class="grid grid-cols-5 gap-2"></div>
+                    </div>
+                    <button id="btn-finish" class="w-full bg-red-600 text-white font-bold py-3 rounded-xl hover:bg-red-700 shadow-lg transition">AKHIRI UJIAN</button>
+                </div>
+            </div>
+
+            <!-- Screen 4: Results -->
+            <div id="screen-result" class="hidden bg-white p-10 rounded-2xl shadow-2xl border border-gray-200 text-center">
+                <div class="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-14 h-14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-black text-gray-900 mb-2">Ujian Selesai!</h2>
+                <p class="text-gray-500 mb-8">Data jawaban Anda telah berhasil direkap oleh sistem.</p>
+
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <div class="bg-blue-50 p-6 rounded-2xl border border-blue-100">
+                        <p class="text-xs text-blue-400 uppercase font-black mb-1 tracking-tighter">Skor Total</p>
+                        <p class="text-5xl font-black text-blue-900" id="final-score">0</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                        <p class="text-xs text-gray-400 uppercase font-black mb-1 tracking-tighter">Benar</p>
+                        <p class="text-5xl font-black text-gray-700" id="final-correct">0/10</p>
+                    </div>
+                </div>
+
+                <div class="text-left bg-gray-50 p-6 rounded-xl space-y-2 mb-8">
+                    <p class="text-sm border-b pb-1 border-gray-200"><strong>Nama:</strong> <span id="res-name" class="float-right text-gray-600"></span></p>
+                    <p class="text-sm border-b pb-1 border-gray-200"><strong>NIP:</strong> <span id="res-nip" class="float-right text-gray-600"></span></p>
+                    <p class="text-sm"><strong>Waktu:</strong> <span id="res-time" class="float-right text-gray-600"></span></p>
+                </div>
+
+                <button onclick="window.location.reload()" class="w-full py-4 bg-gray-900 text-white rounded-xl font-bold hover:bg-black transition">KELUAR APLIKASI</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Konfirmasi -->
+    <div id="modal-confirm" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-2xl max-w-sm w-full shadow-2xl">
+            <div class="w-16 h-16 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <h3 class="font-black text-xl text-center mb-2 text-gray-900">Selesaikan Ujian?</h3>
+            <p class="text-gray-500 text-center text-sm mb-6 leading-relaxed">Pastikan Anda telah memeriksa kembali semua jawaban. Anda tidak bisa kembali setelah menekan 'Ya'.</p>
+            <div class="flex gap-3">
+                <button onclick="document.getElementById('modal-confirm').classList.add('hidden')" class="flex-1 py-3 border border-gray-200 rounded-xl font-bold text-gray-600 hover:bg-gray-50 transition">Periksa Lagi</button>
+                <button id="btn-confirm-yes" class="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition shadow-lg shadow-red-200">Ya, Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Soal
+        const quizData = [
+            { q: "Dasar hukum utama Satuan Polisi Pamong Praja saat ini adalah...", options: ["PP No. 16 Tahun 2018", "PP No. 6 Tahun 2010", "UU No. 32 Tahun 2004", "Permendagri No. 26 Tahun 2020"], correct: 0, cat: "Regulasi" },
+            { q: "Salah satu tugas pokok Satpol PP adalah menegakkan...", options: ["Hukum Pidana", "Perda dan Perkada", "Kedaulatan Negara", "Lalu Lintas"], correct: 1, cat: "Tupoksi" },
+            { q: "Seragam PDU Satpol PP berwarna khas...", options: ["Cokelat Muda", "Hijau Tua", "Khaki Tua / Cokelat Pol PP", "Biru"], correct: 2, cat: "Atribut" },
+            { q: "Satpol PP bertanggung jawab kepada Kepala Daerah melalui...", options: ["DPRD", "Sekretaris Daerah", "Kapolres", "Camat"], correct: 1, cat: "Tupoksi" },
+            { q: "Tibum Tranmas adalah singkatan dari...", options: ["Tertib Umum & Transaksi Masyarakat", "Ketertiban Umum & Ketentraman Masyarakat", "Tindakan Umum & Transparansi", "Tertib Umum & Transportasi"], correct: 1, cat: "Istilah" },
+            { q: "Tindakan Satpol PP harus mengedepankan prinsip...", options: ["Kekerasan", "Represif", "Persuasif dan Humanis", "Pengabaian"], correct: 2, cat: "Etika" },
+            { q: "Jenjang terendah fungsional Pol PP adalah...", options: ["Ahli Madya", "Terampil / Pemula", "Pelaksana Lanjutan", "Penyelia"], correct: 1, cat: "Kepegawaian" },
+            { q: "Batas usia pensiun fungsional Pol PP jenjang Pemula adalah...", options: ["56 Tahun", "60 Tahun", "58 Tahun", "62 Tahun"], correct: 2, cat: "Kepegawaian" },
+            { q: "Wewenang administratif Satpol PP diatur dalam...", options: ["Perda", "UUD 1945", "KUHP", "SOP Polisi"], correct: 0, cat: "Wewenang" },
+            { q: "Sarana pertahanan diri yang diperbolehkan untuk Satpol PP adalah...", options: ["Senjata Api", "Gas Air Mata & Pentungan", "Granat", "Sajam"], correct: 1, cat: "Sarana" }
+        ];
+
+        // Global State
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let timeRemaining = 600;
+        let timerInterval;
+        let userData = { name: '', nip: '' };
+
+        // Functions
+        function showScreen(id) {
+            document.querySelectorAll('#screen-login, #screen-instruction, #screen-quiz, #screen-result, #main-layout').forEach(el => {
+                if(el.id === 'main-layout' && (id !== 'screen-login')) {
+                    el.classList.remove('hidden');
+                } else if (el.id === id) {
+                    el.classList.remove('hidden');
+                } else if (el.id !== 'main-layout') {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        // Login Submit
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nip = document.getElementById('user-nip').value.trim();
+            const name = document.getElementById('user-name').value.trim();
+
+            if (!nip || !name) {
+                document.getElementById('login-error').classList.remove('hidden');
+                return;
+            }
+
+            userData.nip = nip;
+            userData.name = name;
+            document.getElementById('nav-user-info').innerText = `${name} | NIP: ${nip}`;
+            showScreen('screen-instruction');
+        });
+
+        // Start Quiz
+        document.getElementById('btn-start-quiz').onclick = () => {
+            showScreen('screen-quiz');
+            document.getElementById('timer-display').classList.remove('hidden');
+            renderQuestion();
+            renderNav();
+            startTimer();
+        };
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                document.getElementById('timer-display').innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                if (timeRemaining <= 0) finishQuiz();
+            }, 1000);
+        }
+
+        function renderQuestion() {
+            const data = quizData[currentQuestionIndex];
+            document.getElementById('question-label').innerText = `Soal No ${currentQuestionIndex + 1}`;
+            document.getElementById('question-category').innerText = data.cat;
+            document.getElementById('question-text').innerText = data.q;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            data.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `option-card w-full text-left p-4 border-2 rounded-xl transition flex items-center gap-4 ${userAnswers[currentQuestionIndex] === idx ? 'option-selected' : 'border-gray-100 bg-white'}`;
+                btn.innerHTML = `
+                    <span class="w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-sm ${userAnswers[currentQuestionIndex] === idx ? 'bg-blue-600 text-white border-blue-600' : 'bg-gray-50 text-gray-500'}">${String.fromCharCode(65 + idx)}</span>
+                    <span class="flex-1">${opt}</span>
+                `;
+                btn.onclick = () => { userAnswers[currentQuestionIndex] = idx; renderQuestion(); renderNav(); };
+                container.appendChild(btn);
+            });
+
+            document.getElementById('btn-prev').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-next').disabled = currentQuestionIndex === quizData.length - 1;
+        }
+
+        function renderNav() {
+            const grid = document.getElementById('nav-grid');
+            grid.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const item = document.createElement('div');
+                let style = 'bg-white border-gray-200 text-gray-400';
+                if (userAnswers[idx] !== null) style = 'bg-blue-600 border-blue-600 text-white';
+                if (idx === currentQuestionIndex) style = 'bg-yellow-400 border-yellow-500 text-blue-900 ring-2 ring-yellow-100 font-bold';
+
+                item.className = `h-10 w-full flex items-center justify-center border rounded-lg cursor-pointer text-xs transition ${style}`;
+                item.innerText = idx + 1;
+                item.onclick = () => { currentQuestionIndex = idx; renderQuestion(); renderNav(); };
+                grid.appendChild(item);
+            });
+        }
+
+        document.getElementById('btn-prev').onclick = () => { if (currentQuestionIndex > 0) { currentQuestionIndex--; renderQuestion(); renderNav(); } };
+        document.getElementById('btn-next').onclick = () => { if (currentQuestionIndex < quizData.length - 1) { currentQuestionIndex++; renderQuestion(); renderNav(); } };
+        document.getElementById('btn-finish').onclick = () => document.getElementById('modal-confirm').classList.remove('hidden');
+        document.getElementById('btn-confirm-yes').onclick = finishQuiz;
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('modal-confirm').classList.add('hidden');
+            let correct = 0;
+            userAnswers.forEach((ans, idx) => { if (ans === quizData[idx].correct) correct++; });
+            
+            document.getElementById('final-score').innerText = (correct / quizData.length) * 100;
+            document.getElementById('final-correct').innerText = `${correct}/${quizData.length}`;
+            document.getElementById('res-name').innerText = userData.name;
+            document.getElementById('res-nip').innerText = userData.nip;
+            document.getElementById('res-time').innerText = new Date().toLocaleString('id-ID');
+            showScreen('screen-result');
+        }
+    </script>
+</body>
+</html>
